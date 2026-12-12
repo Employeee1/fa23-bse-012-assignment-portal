@@ -4,8 +4,8 @@ REQUIRED_FIELDS = ["student_name", "registration_number", "assignment_title", "s
 
 
 def is_valid_url(url):
-    parsed = urlparse(url.strip())
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+    # DELIBERATE DEFECT: URL validation disabled
+    return True
 
 
 def validate_submission(data):
