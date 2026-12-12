@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Assignment Submission Portal</title>
+<style>
+ body{font-family:Arial,sans-serif;max-width:800px;margin:30px auto}
+ label{display:block;margin-top:10px} input{width:100%;padding:6px}
+ .error{color:#b00020} .ok{color:#0a7d22}
+ table{width:100%;border-collapse:collapse;margin-top:20px} td,th{border:1px solid #ccc;padding:6px}
+</style></head>
+<body>
+<h1>Assignment Submission Portal</h1>
+{% if saved %}<p class="ok">Submission saved successfully.</p>{% endif %}
+{% for e in errors %}<p class="error">{{ e }}</p>{% endfor %}
+<form method="post">
+  <label>Student Name <input name="student_name" value="{{ form.student_name or '' }}"></label>
+  <label>Registration Number <input name="registration_number" value="{{ form.registration_number or '' }}"></label>
+  <label>Assignment Title <input name="assignment_title" value="{{ form.assignment_title or '' }}"></label>
+  <label>Submission URL <input name="submission_url" value="{{ form.submission_url or '' }}"></label>
+  <p><button type="submit">Submit</button></p>
+</form>
+<h2>Saved Submissions</h2>
+<table>
+<tr><th>Name</th><th>Reg. No.</th><th>Title</th><th>URL</th><th>Submitted At</th></tr>
+{% for s in submissions %}
+<tr><td>{{ s.student_name }}</td><td>{{ s.registration_number }}</td><td>{{ s.assignment_title }}</td>
+<td><a href="{{ s.submission_url }}">{{ s.submission_url }}</a></td><td>{{ s.submitted_at }}</td></tr>
+{% else %}<tr><td colspan="5">No submissions yet.</td></tr>{% endfor %}
+</table>
+</body>
+</html>
